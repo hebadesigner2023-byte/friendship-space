@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e9ed"><title>Our Friendship — 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#76566a;--rose:#b97891;--pink:#f4dce4;--paper:#fffaf2;--bg:#f8e9ed;--line:#e8cbd4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 50px}.paper{background:var(--paper);border:1px solid #f0dce0;border-radius:22px;padding:clamp(16px,4vw,34px);box-shadow:0 12px 35px #9f71821c}
+header{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;color:#9d7585;margin-bottom:15px}.brand{font-weight:800;letter-spacing:1px}
+h1,h2{font-family:Amiri,serif;color:#a66f83;text-align:center}h1{font-size:clamp(38px,8vw,62px);margin:12px 0}h2{font-size:32px;margin:8px 0}
+p{line-height:1.9}.muted{text-align:center;font-size:13px;color:#987888}
+button,input,textarea{font:inherit}.btn{border:0;background:var(--rose);color:white;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}.btn.alt{background:#f1dce3;color:var(--ink)}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px;color:var(--ink);outline-color:var(--rose)}textarea{min-height:78px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.stack{display:grid;gap:12px}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.tabs button{border:1px dashed #d9a9b9;background:#fff8f4;color:#916b7b;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:12px}
+.view{display:none}.view.active{display:block}.box{background:#fff7f4;border:1px solid #f0dce0;border-radius:16px;padding:15px;margin:12px 0}
+.auth{max-width:440px;margin:7vh auto}.auth .box{padding:22px}.notice{font-size:12px;color:#987888}.messages{height:330px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:12px;background:#fff7f4;border-radius:14px;border:1px solid #f0dce0}
+.bubble{max-width:82%;padding:9px 12px;border-radius:15px;background:#f1dce3;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.mine{background:#ead1db;align-self:flex-end}.bubble small{display:block;font-size:10px;opacity:.7;margin-top:4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}.photo{background:white;padding:8px 8px 13px;box-shadow:0 4px 15px #76566a20;transform:rotate(-1deg)}.photo:nth-child(even){transform:rotate(1deg)}.photo img{width:100%;aspect-ratio:1;object-fit:cover;background:#f4e5e8}.photo p{font-family:Amiri,serif;text-align:center;margin:6px 0 0;font-size:17px}.photo small{display:block;text-align:center;font-size:10px;color:#987888}
+.challenge{display:flex;align-items:center;gap:10px}.challenge input{width:auto;transform:scale(1.2)}
+.hidden{display:none!important}.center{text-align:center}.footer{text-align:center;font-size:11px;color:#a47d87;margin-top:17px}
+@media(max-width:560px){.row.mobile{flex-wrap:wrap}.row.mobile>*{width:100%}.paper{padding:15px}.messages{height:55vh}}
+</style>
+</head><body>
+<div class="wrap">
+<header><span class="brand">♡ OUR FRIENDSHIP SCRAPBOOK</span><span>2027 EDITION · <span id="who">...</span> · <span id="role"></span></span></header>
+<main id="authScreen" class="auth paper">
+ <div class="center" style="font-size:40px">💌🎀✨</div><h1>أهلاً في دفترنا</h1>
+ <p class="muted">مساحة خاصة لهبة ومعزوزة — الذكريات والرسائل بينكم فقط.</p>
+ <div class="box stack">
+  <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" placeholder="name@example.com"></label>
+  <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+  <div class="row mobile"><button class="btn" id="login">تسجيل الدخول</button><button class="btn alt" id="resetPassword">نسيت كلمة المرور؟</button></div>
+  <p class="notice" id="authMsg">الدخول خاص بهبة ومعزوزة فقط. استخدمي كلمة المرور الخاصة بحسابك.</p>
+ </div>
+</main>
+<main id="app" class="paper hidden">
+ <div class="center"><div style="font-size:32px">🎀 💗 📸</div><h1>حكايتنا مستمرة يا معزوزة</h1><p class="muted">مكان صغير لذكرياتنا ورسائلنا وتحدياتنا الجديدة.</p></div>
+ <nav class="tabs"><button data-view="chat">دردشتنا 💬</button><button data-view="album">ألبومنا 📸</button><button data-view="notes">رسائل مخفية 💌</button><button data-view="challenges">تحدياتنا 🎯</button></nav>
+ <section id="chat" class="view active"><h2>احكيلي 💬</h2><div id="messages" class="messages"></div><form id="sendForm" class="row mobile" style="margin-top:10px"><input id="messageInput" maxlength="1500" placeholder="اكتبي رسالة..." required><button class="btn">إرسال</button></form><p class="notice">المحادثة مشتركة وتظهر للطرفين عند الاتصال بالإنترنت.</p></section>
+ <section id="album" class="view"><h2>ألبوم ذكرياتنا 📸</h2><div class="box stack"><label>اختاري صورة<input id="photoFile" type="file" accept="image/*"></label><input id="photoCaption" maxlength="120" placeholder="تعليق أو حكاية الصورة..."><button class="btn" id="uploadPhoto">أضيفي للألبوم</button><span class="notice" id="uploadMsg">الصور تُرفع إلى مساحة تخزين المشروع ويستطيع الحسابان رؤيتها.</span></div><div id="gallery" class="gallery"></div></section>
+ <section id="notes" class="view"><h2>ظرف من القلب 💌</h2><p class="muted">اتركي رسالة مخفية، وتظهر للطرف الآخر كهدية صغيرة.</p><div class="box stack"><input id="noteTitle" maxlength="70" placeholder="عنوان الظرف"><textarea id="noteBody" maxlength="2000" placeholder="اكتبي رسالتك..."></textarea><button class="btn" id="sendNote">أغلقي الظرف وأرسليه 🎀</button></div><div id="notesList"></div></section>
+ <section id="challenges" class="view"><h2>تحديات 2027 🎯</h2><p class="muted">علّموا على التحدي بعد ما تنفذوه سوا.</p><div id="challengeList"></div></section>
+ <div class="center" style="margin-top:18px"><button id="logout" class="btn alt">تسجيل الخروج</button></div>
+</main><div class="footer">صُنعت بمحبة لهبة ومعزوزة ♡</div></div>
+<script type="module" src="./app.js"></script>
+</body></html>
